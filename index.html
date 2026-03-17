@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Remas 🌹 عيد مبارك</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Dancing+Script:wght@600;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --rose:#FF2D6B;--pink:#FF6B9D;--gold:#FFD700;
+  --dark:#0d0010;--card:rgba(255,255,255,0.06);
+}
+html{scroll-behavior:smooth;}
+body{
+  background:linear-gradient(160deg,#0d0010 0%,#1a0018 50%,#080010 100%);
+  min-height:100vh;
+  font-family:'Tajawal',sans-serif;
+  overflow-x:hidden;
+}
+
+/* CANVAS */
+#fireworks{position:fixed;inset:0;z-index:0;pointer-events:none;}
+
+/* FLOATING HEARTS */
+.hearts-bg{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden;}
+.hf{
+  position:absolute;bottom:-60px;
+  font-size:var(--s,1.4rem);
+  animation:fh var(--d,9s) ease-in infinite var(--delay,0s);
+  opacity:0;
+}
+@keyframes fh{
+  0%{transform:translateY(0) rotate(-10deg);opacity:0;}
+  10%{opacity:0.55;}
+  90%{opacity:0.2;}
+  100%{transform:translateY(-110vh) rotate(20deg);opacity:0;}
+}
+
+/* HERO */
+.hero{
+  position:relative;z-index:2;
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:40px 20px;text-align:center;
+}
+.hero-name{
+  font-family:'Dancing Script',cursive;
+  font-size:clamp(4rem,14vw,8rem);
+  background:linear-gradient(135deg,#FFD700,#FF6B9D,#FF2D6B,#FFD700);
+  background-size:300% 300%;
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;
+  filter:drop-shadow(0 0 40px rgba(255,45,107,0.9));
+  animation:shimmer 3s ease infinite, popIn 1.2s cubic-bezier(0.16,1,0.3,1) forwards;
+  opacity:0;transform:scale(0.4);
+  margin-bottom:8px;
+}
+@keyframes shimmer{0%,100%{background-position:0% 50%;}50%{background-position:100% 50%;}}
+@keyframes popIn{to{opacity:1;transform:scale(1);}}
+
+.hero-from{
+  font-family:'Dancing Script',cursive;
+  font-size:clamp(1.2rem,4vw,1.8rem);
+  color:rgba(255,180,200,0.8);
+  animation:fadeUp 1s ease 0.7s both;
+  margin-bottom:6px;
+}
+.hero-eid{
+  font-family:'Amiri',serif;
+  font-size:clamp(1.3rem,4vw,2rem);
+  color:var(--gold);
+  animation:fadeUp 1s ease 1s both;
+  letter-spacing:.08em;margin-bottom:30px;
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(25px);}
+  to{opacity:1;transform:translateY(0);}
+}
+.big-heart{
+  font-size:5rem;display:block;margin-bottom:30px;
+  animation:hb 1.2s ease-in-out infinite, fadeUp 1s ease 1.3s both;
+  opacity:0;filter:drop-shadow(0 0 25px #FF2D6B);
+}
+@keyframes hb{
+  0%,100%{transform:scale(1);}
+  14%{transform:scale(1.18);}
+  28%{transform:scale(1);}
+  42%{transform:scale(1.1);}
+}
+.scroll-hint{
+  font-size:.82rem;color:rgba(255,150,180,0.55);
+  animation:bounce 2s ease infinite, fadeUp 1s ease 2s both;
+  opacity:0;display:flex;flex-direction:column;align-items:center;gap:4px;
+}
+@keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(9px);}}
+
+/* ===== MESSAGES SECTION ===== */
+.messages-section{position:relative;z-index:2;padding:40px 0 80px;}
+
+.msg-row{
+  display:flex;
+  align-items:flex-start;
+  padding:20px 16px;
+  margin-bottom:40px;
+  gap:16px;
+  opacity:0;
+  transition:all 0.9s cubic-bezier(0.16,1,0.3,1);
+}
+.msg-row.from-right{transform:translateX(90px);}
+.msg-row.from-left{transform:translateX(-90px);flex-direction:row-reverse;}
+.msg-row.visible{opacity:1;transform:translateX(0);}
+
+/* photo card */
+.photo-card{
+  flex-shrink:0;
+  width:130px;height:155px;
+  border-radius:18px;
+  overflow:hidden;
+  border:2px solid rgba(255,45,107,0.5);
+  box-shadow:0 8px 30px rgba(255,45,107,0.3),0 0 60px rgba(255,45,107,0.1);
+  background:linear-gradient(135deg,rgba(255,45,107,0.2),rgba(255,107,157,0.1));
+  display:flex;align-items:center;justify-content:center;
+  font-size:3rem;
+  position:relative;
+  flex-direction:column;gap:6px;
+}
+.photo-card::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to bottom,transparent 60%,rgba(255,45,107,0.3));
+}
+.photo-card-emoji{font-size:3.5rem;}
+.photo-card-label{font-size:.65rem;color:rgba(255,200,220,0.7);font-family:'Tajawal',sans-serif;z-index:1;}
+
+/* bubble */
+.bubble{
+  flex:1;max-width:260px;
+  background:linear-gradient(135deg,rgba(255,45,107,0.12),rgba(255,107,157,0.06));
+  border:1px solid rgba(255,45,107,0.25);
+  border-radius:20px;padding:22px 18px;
+  position:relative;
+  backdrop-filter:blur(10px);
+  box-shadow:0 4px 20px rgba(255,45,107,0.15);
+}
+.bubble-emoji{font-size:1.8rem;display:block;margin-bottom:10px;}
+.bubble-text{
+  font-family:'Amiri',serif;
+  font-size:.95rem;line-height:1.9;
+  color:rgba(255,235,245,0.92);
+  direction:rtl;
+}
+.bubble-en{
+  font-family:'Dancing Script',cursive;
+  font-size:.82rem;color:rgba(255,150,180,0.65);
+  margin-top:8px;direction:ltr;text-align:left;
+  line-height:1.6;
+}
+
+/* ===== FINAL SECTION ===== */
+.final-section{
+  position:relative;z-index:2;
+  text-align:center;padding:60px 20px 100px;
+}
+.final-hearts{font-size:2.5rem;letter-spacing:.3em;margin-bottom:20px;animation:hb 2s ease-in-out infinite;}
+.final-title{
+  font-family:'Dancing Script',cursive;
+  font-size:clamp(2rem,8vw,3.5rem);
+  color:transparent;
+  background:linear-gradient(135deg,#FFD700,#FF6B9D,#FF2D6B);
+  -webkit-background-clip:text;background-clip:text;
+  filter:drop-shadow(0 0 20px rgba(255,45,107,0.6));
+  margin-bottom:16px;
+}
+.final-msg{
+  font-family:'Amiri',serif;
+  font-size:1.05rem;line-height:2.1;
+  color:rgba(255,220,235,0.85);
+  max-width:400px;margin:0 auto 30px;
+}
+.signature{
+  font-family:'Dancing Script',cursive;
+  font-size:1.6rem;
+  color:var(--rose);
+  filter:drop-shadow(0 0 15px rgba(255,45,107,0.7));
+}
+
+/* DIVIDER */
+.divider{
+  display:flex;align-items:center;gap:12px;
+  max-width:300px;margin:0 auto 50px;
+  color:rgba(255,45,107,0.4);font-size:.7rem;letter-spacing:.15em;
+}
+.divider::before,.divider::after{
+  content:'';flex:1;height:1px;
+  background:linear-gradient(to right,transparent,rgba(255,45,107,0.4),transparent);
+}
+</style>
+</head>
+<body>
+
+<canvas id="fireworks"></canvas>
+<div class="hearts-bg" id="heartsBg"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <span class="big-heart">💖</span>
+  <div class="hero-name">Remas</div>
+  <div class="hero-from">من: مهند 🌹</div>
+  <div class="hero-eid">عيد الفطر المبارك 🌙</div>
+  <div class="scroll-hint">
+    <span>انزلي لتشوفي 💌</span>
+    <span style="font-size:1.3rem">↓</span>
+  </div>
+</section>
+
+<!-- MESSAGES -->
+<section class="messages-section">
+
+  <div class="msg-row from-right" data-scroll>
+    <div class="photo-card">
+      <div class="photo-card-emoji">🌹</div>
+      <div class="photo-card-label">ريماس</div>
+    </div>
+    <div class="bubble">
+      <span class="bubble-emoji">✨</span>
+      <div class="bubble-text">
+        ريماس،<br>
+        من أول يوم عرفتِك حسيت إن في حاجة مختلفة فيكِ،<br>
+        حاجة بتخلي القلب يفرح من غير سبب 💓
+      </div>
+      <div class="bubble-en">You made everything feel different, Remas.</div>
+    </div>
+  </div>
+
+  <div class="msg-row from-left" data-scroll>
+    <div class="photo-card">
+      <div class="photo-card-emoji">💫</div>
+      <div class="photo-card-label">نور</div>
+    </div>
+    <div class="bubble">
+      <span class="bubble-emoji">🌙</span>
+      <div class="bubble-text">
+        في العيد ده كل تمنياتي ليكِ،<br>
+        تكوني دايماً محاطة بالحب والفرح،<br>
+        وما يجيش على قلبك إلا كل حلو 🌸
+      </div>
+      <div class="bubble-en">Wishing you nothing but joy and warmth.</div>
+    </div>
+  </div>
+
+  <div class="msg-row from-right" data-scroll>
+    <div class="photo-card">
+      <div class="photo-card-emoji">🎆</div>
+      <div class="photo-card-label">لحظة</div>
+    </div>
+    <div class="bubble">
+      <span class="bubble-emoji">💘</span>
+      <div class="bubble-text">
+        بتخيلك دايماً بتبتسمي،<br>
+        وابتسامتك دي بتعدي لأي حد شايفها ❤️<br>
+        ربنا يحفظ ابتسامتك دايماً
+      </div>
+      <div class="bubble-en">Your smile is truly something special.</div>
+    </div>
+  </div>
+
+  <div class="msg-row from-left" data-scroll>
+    <div class="photo-card">
+      <div class="photo-card-emoji">🌺</div>
+      <div class="photo-card-label">جمال</div>
+    </div>
+    <div class="bubble">
+      <span class="bubble-emoji">🌟</span>
+      <div class="bubble-text">
+        ما فيش كلام يوصف قد إيه حظيظ اللي بيعرفك،<br>
+        إنتِ مش بس حلوة من بره،<br>
+        إنتِ أحلى من جوه 💕
+      </div>
+      <div class="bubble-en">Beautiful inside and out, truly.</div>
+    </div>
+  </div>
+
+  <div class="msg-row from-right" data-scroll>
+    <div class="photo-card">
+      <div class="photo-card-emoji">🎇</div>
+      <div class="photo-card-label">عيد</div>
+    </div>
+    <div class="bubble">
+      <span class="bubble-emoji">🎊</span>
+      <div class="bubble-text">
+        العيد ده بيجي وأنا فاكرك،<br>
+        وتمنيت أول حاجة إن تكوني تمام وسعيدة،<br>
+        لأن سعادتك بتسعدني 🧡
+      </div>
+      <div class="bubble-en">Your happiness means the world to me.</div>
+    </div>
+  </div>
+
+  <div class="msg-row from-left" data-scroll>
+    <div class="photo-card">
+      <div class="photo-card-emoji">💌</div>
+      <div class="photo-card-label">رسالة</div>
+    </div>
+    <div class="bubble">
+      <span class="bubble-emoji">🌹</span>
+      <div class="bubble-text">
+        لو كل وردة في الدنيا بتقول "أنا بحبك"،<br>
+        حتى كده ما تكونش كافية تعبّر<br>
+        عن قد إيه إنتِ مميزة يا ريماس 💖
+      </div>
+      <div class="bubble-en">All the roses wouldn't be enough, Remas.</div>
+    </div>
+  </div>
+
+  <div class="msg-row from-right" data-scroll>
+    <div class="photo-card">
+      <div class="photo-card-emoji">🌠</div>
+      <div class="photo-card-label">نجمة</div>
+    </div>
+    <div class="bubble">
+      <span class="bubble-emoji">⭐</span>
+      <div class="bubble-text">
+        كل نجمة في السما الليلة بتبعت سلامها ليكِ،<br>
+        وأنا بعتلك أحلى تهنئة عيد<br>
+        من أعماق القلب 🌙✨
+      </div>
+      <div class="bubble-en">Every star tonight is shining just for you.</div>
+    </div>
+  </div>
+
+  <div class="msg-row from-left" data-scroll>
+    <div class="photo-card">
+      <div class="photo-card-emoji">🎀</div>
+      <div class="photo-card-label">هدية</div>
+    </div>
+    <div class="bubble">
+      <span class="bubble-emoji">🎁</span>
+      <div class="bubble-text">
+        لو قدرت أهدي الدنيا كلها،<br>
+        هديتها ليكِ بدون تفكير،<br>
+        لأنك تستاهلي كل الحلو يا ريماس 💝
+      </div>
+      <div class="bubble-en">You deserve every beautiful thing in this world.</div>
+    </div>
+  </div>
+
+</section>
+
+<!-- FINAL -->
+<section class="final-section">
+  <div class="divider">❤ عيدك مبارك ❤</div>
+  <div class="final-hearts">💖 💗 💖</div>
+  <div class="final-title">كل عام وإنتِ نور 🌹</div>
+  <div class="final-msg">
+    ريماس،<br>
+    عيد الفطر المبارك عليكِ وعلى كل اللي بتحبيهم 🌙<br>
+    ربنا يخليكِ ويفرّحك ويحقق أحلامك كلها 💫<br>
+    وما يجيش عليكِ إلا كل جميل
+  </div>
+  <div class="signature">— مهند 🌹</div>
+</section>
+
+<script>
+// ===== FLOATING HEARTS =====
+const bg = document.getElementById('heartsBg');
+const emojis = ['❤️','💕','💖','💗','💓','🌹','✨','💫','🌸','💝'];
+for(let i=0;i<35;i++){
+  const h = document.createElement('div');
+  h.className='hf';
+  h.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+  h.style.cssText=`
+    left:${Math.random()*100}%;
+    --s:${(Math.random()*1.2+0.7).toFixed(1)}rem;
+    --d:${(Math.random()*10+7).toFixed(1)}s;
+    --delay:${(Math.random()*10).toFixed(1)}s;
+  `;
+  bg.appendChild(h);
+}
+
+// ===== FIREWORKS =====
+const canvas = document.getElementById('fireworks');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+window.addEventListener('resize',()=>{canvas.width=window.innerWidth;canvas.height=window.innerHeight;});
+
+class Particle {
+  constructor(x,y,color){
+    this.x=x; this.y=y; this.color=color;
+    const angle=Math.random()*Math.PI*2;
+    const speed=Math.random()*5+2;
+    this.vx=Math.cos(angle)*speed;
+    this.vy=Math.sin(angle)*speed;
+    this.alpha=1;
+    this.decay=Math.random()*0.015+0.01;
+    this.radius=Math.random()*3+1;
+    this.gravity=0.08;
+  }
+  update(){
+    this.x+=this.vx; this.y+=this.vy;
+    this.vy+=this.gravity;
+    this.vx*=0.98; this.vy*=0.98;
+    this.alpha-=this.decay;
+  }
+  draw(){
+    ctx.save();
+    ctx.globalAlpha=Math.max(0,this.alpha);
+    ctx.fillStyle=this.color;
+    ctx.shadowBlur=6; ctx.shadowColor=this.color;
+    ctx.beginPath();
+    ctx.arc(this.x,this.y,this.radius,0,Math.PI*2);
+    ctx.fill();
+    ctx.restore();
+  }
+}
+
+const colors = ['#FF2D6B','#FF6B9D','#FFD700','#FF99CC','#FF4488','#FFFFFF','#FFB6C1','#FF69B4'];
+let particles = [];
+
+function explode(x,y){
+  const color = colors[Math.floor(Math.random()*colors.length)];
+  for(let i=0;i<80;i++) particles.push(new Particle(x,y,color));
+}
+
+function launchRandom(){
+  const x = Math.random()*canvas.width;
+  const y = Math.random()*canvas.height*0.6;
+  explode(x,y);
+}
+
+function animate(){
+  ctx.fillStyle='rgba(13,0,16,0.18)';
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  particles = particles.filter(p=>p.alpha>0);
+  particles.forEach(p=>{p.update();p.draw();});
+  requestAnimationFrame(animate);
+}
+animate();
+
+// Launch fireworks periodically
+setInterval(launchRandom, 1200);
+setTimeout(()=>{
+  for(let i=0;i<5;i++) setTimeout(launchRandom, i*300);
+},500);
+
+// ===== SCROLL REVEAL =====
+const rows = document.querySelectorAll('[data-scroll]');
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      // firework on reveal
+      const rect = e.target.getBoundingClientRect();
+      explode(rect.left + rect.width/2, rect.top + rect.height/2);
+    }
+  });
+},{threshold:0.2});
+rows.forEach(r=>observer.observe(r));
+</script>
+</body>
+</html>
